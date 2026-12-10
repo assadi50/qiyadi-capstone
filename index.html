@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#051228">
+<meta name="robots" content="noindex,nofollow">
+<title>Qiyadi Capstone · Judge Scoring</title>
+<link rel="icon" href="assets/qiyadi.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div class="wrap" id="app">
+  <div class="top">
+    <img class="q" src="assets/qiyadi.webp" alt="Qiyadi">
+    <div class="logos"><div class="chip"><img src="assets/mohap.webp" class="mo" alt="Ministry of Health and Prevention"></div></div>
+  </div>
+  <div class="bar"></div>
+
+  <!-- step: code -->
+  <section id="s-code" class="hide">
+    <div class="hero"><div class="eyebrow">Capstone Project 2026</div><h1>Judge scoring</h1>
+      <p>Enter the event code from the organizers to start.</p></div>
+    <div class="card">
+      <label class="lbl" for="code">Event code</label>
+      <input class="in" id="code" autocomplete="off" autocapitalize="characters" placeholder="Event code">
+      <div class="err hide" id="code-err"></div>
+      <div style="height:14px"></div>
+      <button class="btn" id="code-go">Continue</button>
+    </div>
+  </section>
+
+  <!-- step: name -->
+  <section id="s-name" class="hide">
+    <div class="hero"><div class="eyebrow">Capstone Project 2026</div><h1>Welcome, judge</h1>
+      <p>Score each team on seven criteria from 0 to 4. It takes about three minutes per team.</p></div>
+    <div class="card">
+      <label class="lbl" for="name">Your full name</label>
+      <input class="in" id="name" autocomplete="name" placeholder="For example: Dr. Sara Al Ali">
+      <div class="err hide" id="name-err"></div>
+      <div style="height:14px"></div>
+      <button class="btn" id="name-go">Next</button>
+    </div>
+  </section>
+
+  <!-- step: pick group -->
+  <section id="s-pick" class="hide">
+    <div class="hero"><div class="eyebrow" id="hello"></div><h1>Which team are you scoring?</h1>
+      <p>Pick the project that just presented. You can come back and change your scores at any time.</p></div>
+    <div class="groups" id="groups"></div>
+    <div style="height:18px"></div>
+    <button class="linkish" id="change-name">Not you? Change name</button>
+  </section>
+
+  <!-- step: score -->
+  <section id="s-score" class="hide">
+    <div class="sticky">
+      <div class="row" style="justify-content:space-between">
+        <div><div class="eyebrow" id="sg-n"></div><div class="g" id="sg-t"></div></div>
+        <button class="btn ghost small" id="back-pick">Teams</button>
+      </div>
+      <div class="prog"><i id="prog"></i></div>
+      <div class="tiny muted" style="margin-top:6px" id="prog-t"></div>
+    </div>
+    <details class="card qs" style="margin-top:14px"><summary>Questions to ask this team ▾</summary><ol id="qs"></ol></details>
+    <div id="crits"></div>
+    <div class="card" style="margin-top:14px">
+      <label class="lbl" for="strong">Strongest point</label>
+      <textarea class="in" id="strong" maxlength="1500" placeholder="What did this team do best?"></textarea>
+      <div style="height:14px"></div>
+      <label class="lbl" for="improve">Priority to improve</label>
+      <textarea class="in" id="improve" maxlength="1500" placeholder="The one thing that would make the biggest difference"></textarea>
+    </div>
+    <div style="height:16px"></div>
+    <button class="btn" id="to-review" disabled>Review and submit</button>
+    <div class="tiny muted" style="text-align:center;margin-top:8px">Score all seven criteria to continue. Your answers are kept on this phone until you submit.</div>
+  </section>
+
+  <!-- step: review -->
+  <section id="s-review" class="hide">
+    <div class="hero"><div class="eyebrow" id="rv-n"></div><h1 id="rv-t"></h1></div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between;align-items:flex-end">
+        <div><div class="lbl" style="margin:0">Your total</div><div class="big" id="rv-total"></div></div>
+        <span class="pill" id="rv-grade"></span>
+      </div>
+      <div style="height:12px"></div>
+      <table class="review"><thead><tr><th>Criterion</th><th style="text-align:center">Score</th></tr></thead><tbody id="rv-rows"></tbody></table>
+    </div>
+    <div class="err hide" id="sub-err"></div>
+    <div style="height:16px"></div>
+    <button class="btn" id="submit">Submit scores</button>
+    <div style="height:10px"></div>
+    <button class="btn ghost" id="edit">Go back and edit</button>
+  </section>
+
+  <!-- step: done -->
+  <section id="s-done" class="hide">
+    <div class="card success">
+      <div class="tick">✓</div>
+      <h2 style="margin:0 0 6px">Scores saved</h2>
+      <p class="muted" id="done-t" style="margin:0 0 20px"></p>
+      <button class="btn" id="another">Score another team</button>
+      <div style="height:10px"></div>
+      <button class="btn ghost" id="edit-again">Change these scores</button>
+    </div>
+  </section>
+
+  <footer class="ft"><span>Delivered by</span><img src="assets/kg.webp" alt="Knowledge Group"></footer>
+</div>
+<script src="assets/config.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/judge.js"></script>
+</body>
+</html>

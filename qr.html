@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Qiyadi Capstone · Judge QR code</title>
+<link rel="icon" href="assets/qiyadi.webp">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<style>
+  .poster{background:#fff;color:#0B1F3F;border-radius:22px;padding:34px;max-width:620px;margin:20px auto;text-align:center}
+  .poster .lg{display:flex;justify-content:space-between;align-items:center}
+  .poster .lg img{height:46px}
+  .poster h1{font:700 34px/1.15 Poppins;margin:26px 0 6px;color:#0B1F3F}
+  .poster p{color:#5B6B80;margin:0 0 20px;font-size:16px}
+  .poster .qr{display:inline-block;padding:16px;border-radius:20px;background:linear-gradient(135deg,#2BB4CD,#367BBF)}
+  .poster .qr div{background:#fff;border-radius:12px;padding:12px}
+  .poster .qr svg{display:block;width:300px;height:300px}
+  .poster ol{text-align:left;max-width:420px;margin:22px auto 0;line-height:1.7;color:#14233B}
+  .poster .url{font-size:12px;color:#5B6B80;margin-top:14px;word-break:break-all}
+  .poster .ft2{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:22px;color:#5B6B80;font-size:12px}
+  .poster .ft2 img{height:22px}
+  @media print{@page{size:A4;margin:12mm}body{background:#fff}body::before{display:none}.no-print{display:none!important}.poster{margin:0 auto;box-shadow:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card no-print" style="margin-top:20px">
+    <label class="lbl" for="code">Event code for judges</label>
+    <input class="in" id="code" autocomplete="off" placeholder="Type the event code">
+    <div class="tiny muted" style="margin-top:8px">The code goes inside the QR link, so judges only scan, type their name and score. It is not stored on this page.</div>
+    <div style="height:12px"></div>
+    <div class="row"><button class="btn" id="make">Make QR code</button><button class="btn ghost" id="print">Print poster</button></div>
+  </div>
+  <div class="poster" id="poster">
+    <div class="lg"><img src="assets/qiyadi.webp" alt="Qiyadi"><img src="assets/mohap.webp" alt="Ministry of Health and Prevention"></div>
+    <h1>Judges: scan to score</h1>
+    <p>Qiyadi Leadership Program · Capstone Project 2026</p>
+    <div class="qr"><div id="qr"><svg viewBox="0 0 10 10"></svg></div></div>
+    <ol><li>Scan the code with your phone camera.</li><li>Type your name.</li><li>Choose the team that presented.</li><li>Score the seven criteria and submit.</li></ol>
+    <div class="url" id="url"></div>
+    <div class="ft2"><span>Delivered by</span><img src="assets/kg.webp" alt="Knowledge Group"></div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+  const base = location.href.replace(/qr\.html.*$/, "");
+  function make() {
+    const code = document.getElementById("code").value.trim().toUpperCase();
+    const url = base + (code ? "#k=" + encodeURIComponent(code) : "");
+    const q = qrcode(0, "M"); q.addData(url); q.make();
+    document.getElementById("qr").innerHTML = q.createSvgTag({ cellSize: 8, margin: 0, scalable: true });
+    document.getElementById("url").textContent = base;
+  }
+  document.getElementById("make").onclick = make;
+  document.getElementById("print").onclick = () => { make(); setTimeout(() => window.print(), 100); };
+  make();
+</script>
+</body>
+</html>

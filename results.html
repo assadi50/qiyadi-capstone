@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#051228">
+<meta name="robots" content="noindex,nofollow">
+<title>Qiyadi Capstone · Results Dashboard</title>
+<link rel="icon" href="assets/qiyadi.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/results.css">
+</head>
+<body>
+<div class="wrap wide">
+  <div class="top no-print">
+    <img class="q" src="assets/qiyadi.webp" alt="Qiyadi">
+    <div class="logos"><div class="chip"><img src="assets/kg.webp" alt="Knowledge Group"></div><div class="chip"><img src="assets/mohap.webp" class="mo" alt="Ministry of Health and Prevention"></div></div>
+  </div>
+  <div class="bar no-print"></div>
+
+  <section id="gate" class="hide">
+    <div class="hero"><div class="eyebrow">Capstone Project 2026</div><h1>Results dashboard</h1><p>For organizers only. Enter the admin code.</p></div>
+    <div class="card" style="max-width:460px">
+      <label class="lbl" for="admin">Admin code</label>
+      <input class="in" id="admin" type="password" autocomplete="off" placeholder="Admin code">
+      <div class="err hide" id="admin-err"></div>
+      <div style="height:14px"></div>
+      <button class="btn" id="admin-go">Open dashboard</button>
+    </div>
+  </section>
+
+  <section id="dash" class="hide">
+    <div class="dhead no-print">
+      <div>
+        <div class="eyebrow">Capstone Project 2026 · Ministry of Health and Prevention</div>
+        <h1 class="dtitle">Results dashboard</h1>
+        <div class="live"><i></i><span id="live-t">Loading…</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn ghost small" id="refresh">↻ Refresh</button>
+        <button class="btn ghost small" id="csv">Export CSV</button>
+        <button class="btn small" id="print-all">Print all reports</button>
+      </div>
+    </div>
+    <nav class="tabs no-print" id="tabs"></nav>
+    <div id="panels"></div>
+  </section>
+
+  <footer class="ft no-print"><span>Delivered by</span><img src="assets/kg.webp" alt="Knowledge Group"></footer>
+</div>
+<script src="assets/config.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/results.js"></script>
+</body>
+</html>
