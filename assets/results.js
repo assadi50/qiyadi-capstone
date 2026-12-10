@@ -19,7 +19,8 @@
     RAW = (rows || []).map((r) => ({ ...r, scores: r.scores.map(Number), group_no: Number(r.group_no), notes: r.notes || [] }));
     R = QY.compute(RAW);
     render();
-    $("live-t").textContent = `Live · ${R.valid.length} scorecards from ${R.judges.length} judges · updated ${new Date().toLocaleTimeString()}`;
+    const pl = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+    $("live-t").textContent = `Live · ${pl(R.valid.length, "scorecard")} from ${pl(R.judges.length, "judge")} · updated ${new Date().toLocaleTimeString()}`;
   }
   $("admin-go").onclick = async () => {
     const c = $("admin").value.trim(); if (!c) return;
