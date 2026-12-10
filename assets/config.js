@@ -1,3 +1,3 @@
-/* Filled in automatically when the database is connected. The publishable key is safe to share: the database only accepts
-   scores through functions that check the event code, and results through a function that checks the admin code. */
-window.QY_CONFIG = { url: "PASTE_SUPABASE_URL", key: "PASTE_PUBLISHABLE_KEY" };
+/* The publishable key is safe to share: the database only accepts scores through functions that check the event code,
+   and returns results only through a function that checks the admin code. The tables themselves are locked. */
+window.QY_CONFIG = { url: "https://vnvtbvhxdjpyshckdflq.supabase.co", key: "sb_publishable_TUb8GPJuzTTrp3vcoPznKA_YUg2Qs7a" };
